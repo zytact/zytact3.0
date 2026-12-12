@@ -142,7 +142,7 @@ export const projects = [
         tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
         year: 2026,
         github: 'https://github.com/zytact/tantalus',
-        featured: true,
+        featured: false,
     },
     {
         id: 'is-dl',
@@ -156,7 +156,7 @@ export const projects = [
         tags: ['TypeScript', 'Playwright', 'React', 'Go', 'Bubble Tea', 'TanStack Router', 'Vite+'],
         year: 2026,
         github: 'https://github.com/zytact/is-dl',
-        featured: true,
+        featured: false,
     },
     {
         id: 'pertier',

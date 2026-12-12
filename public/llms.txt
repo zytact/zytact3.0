@@ -42,14 +42,14 @@ Building in public. Sharing knowledge with the community.
 - PostgreSQL, MongoDB, Redis
 
 ### AI & ML
-- PyTorch, TensorFlow, Keras
-- OpenCV, MediaPipe, scikit-learn
+- TensorFlow, Keras
+- OpenCV, MediaPipe
 - Gemini API, OpenAI API, Groq
 - Whisper
 - AI integrations and forecasting
 
 ### Systems & Tools
-- Rust, WebAssembly, Electron, Go
+- Rust, WebAssembly
 - GitHub Actions, Git
 - Vitest, Jest
 - VS Code, Neo(Vim), Linux
@@ -274,6 +274,7 @@ A privacy-first web app to view, batch-edit, and download EXIF metadata on JPEG 
 - Robust UX with form validation via zod + react-hook-form
 - Organized tabs for Date & Time / GPS / Camera metadata
 - Responsive component-based UI built with Tailwind CSS and accessible primitives
+- Privacy-first: all processing runs in the browser with no server-side uploads or storage
 
 **Tech Stack:** Next.js, TypeScript, Tailwind, Piexif JS, Zod  
 **Links:** [Live](https://exiftuner.zytact.com) | [GitHub](https://github.com/zytact/ExifTuner)

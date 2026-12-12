@@ -110,6 +110,16 @@ const click = async (cdp, selector) => {
     }
 };
 
+const captureShot = async (cdp, file, full = false) => {
+    const { data } = await cdp.send('Page.captureScreenshot', {
+        format: 'png',
+        ...(full ? { captureBeyondViewport: true } : {}),
+    });
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, Buffer.from(data, 'base64'));
+    console.log('saved', file);
+};
+
 const run = async () => {
     if (command === 'close') {
         const { webSocketDebuggerUrl } = await http('/json/version');
@@ -120,15 +130,13 @@ const run = async () => {
     const page = (await http('/json/list')).find((target) => target.type === 'page');
     if (!page) throw new Error('No page target. Run doctor.sh.');
     const cdp = await connect(page.webSocketDebuggerUrl);
-    if (viewport) {
-        const [width, height] = viewport.split('x').map(Number);
-        await cdp.send('Emulation.setDeviceMetricsOverride', {
-            width,
-            height,
-            deviceScaleFactor: 1,
-            mobile: width < 768,
-        });
-    }
+    const [width, height] = viewport.split('x').map(Number);
+    await cdp.send('Emulation.setDeviceMetricsOverride', {
+        width,
+        height,
+        deviceScaleFactor: 1,
+        mobile: width < 768,
+    });
     try {
         switch (command) {
             case 'open': {
@@ -167,25 +175,12 @@ const run = async () => {
             case 'eval':
                 console.log(JSON.stringify(await evaluate(cdp, args.join(' ')), null, 2));
                 return;
-            case 'shot': {
-                const { data } = await cdp.send('Page.captureScreenshot', {
-                    format: 'png',
-                });
-                mkdirSync(dirname(args[0]), { recursive: true });
-                writeFileSync(args[0], Buffer.from(data, 'base64'));
-                console.log('saved', args[0]);
+            case 'shot':
+                await captureShot(cdp, args[0], false);
                 return;
-            }
-            case 'shot-full': {
-                const { data } = await cdp.send('Page.captureScreenshot', {
-                    format: 'png',
-                    captureBeyondViewport: true,
-                });
-                mkdirSync(dirname(args[0]), { recursive: true });
-                writeFileSync(args[0], Buffer.from(data, 'base64'));
-                console.log('saved', args[0]);
+            case 'shot-full':
+                await captureShot(cdp, args[0], true);
                 return;
-            }
             default:
                 console.error(usage);
                 process.exitCode = 2;
