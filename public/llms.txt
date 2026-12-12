@@ -58,9 +58,19 @@ Building in public. Sharing knowledge with the community.
 
 ## Work Experience
 
+### Research Intern
+**National Institute of Technology, Silchar**  
+*June - July 2026*
+
+- Worked under Dr. Ram Kumar Karsh on a multimodal deep learning pipeline that predicts coronary artery disease from OCTA retinal imaging and clinical data
+- Fused self-supervised (SimCLR) ConvNeXt encoders, segmentation-derived vascular biomarkers, and a tabular MLP into a calibrated eight-cohort classifier
+- Benchmarked six segmentation architectures (U-Net, U-Net++, Attention U-Net, DeepLabV3+, SegFormer) within the same controlled pipeline
+
+**Technologies:** Python, PyTorch, ConvNeXt, SimCLR, Transformers, OpenCV, scikit-learn, NumPy
+
 ### Web Development CoLead
 **Google Developer Group on Campus - Guahati University**  
-*September 2025 - Present*
+*September 2025 - May 2026*
 
 - Leading the web development team
 - Creating and maintaining web applications for campus events and initiatives
@@ -80,16 +90,33 @@ Building in public. Sharing knowledge with the community.
 
 ### Research Intern
 **National Institute of Technology, Silchar**  
-*June 2025 - July 2025*
+*June - July 2025*
 
 - Worked under Dr. Ram Kumar Karsh
 - Developed a real-time Indian Sign Language recognition system
 - Used hybrid 2D CNN + LSTM architecture
 - Trained on custom video dataset
 
+**Technologies:** Python, TensorFlow, Keras, OpenCV, MediaPipe, Seaborn
+
 ---
 
 ## Projects
+
+### System (2026)
+A private personal progression app that turns real-world activity into an auditable record. External agents connect over MCP to prepare proposals, but only the Player can confirm anything that becomes permanent.
+
+**Key Details:**
+- Records evidence of real-world growth across eleven Domains (Body, Intelligence, Courage, Discipline, Socializing, Career, Perception, Machiavellianism, Finance, Humor, Romance) and derives XP, levels, and reward points from pinned scoring rules
+- Keeps final confirmation exclusively in the web app so external agents can propose quests, assessments, titles, and achievements without ever approving their own work
+- Ships an MCP server supporting quest planning, trials with pre-fixed pass conditions, assessment proposals with evidence provenance, and Todoist task linking, with per-connection high-entropy tokens stored as verifiers
+- Records Actor and Initiative testimony on every mutation without treating Initiative as authority
+- Built as a pnpm monorepo on Vite+ with Next.js 16, React 19, Convex, Clerk, and a separate scoring-engine package
+
+**Tech Stack:** Next.js, TypeScript, Convex, Clerk, MCP, Tailwind, Shadcn UI, Zod, Vitest  
+**Links:** [Live](https://system.zytact.com)
+
+---
 
 ### Strokeshare (2025)
 A responsive, high-performance web drawing app (Next.js + React + Konva) with infinite canvas, shape/text/image tools, undo/redo, and export to PNG/SVG/JSON (.str).
@@ -135,22 +162,105 @@ An AI-powered, full‑stack inventory management dashboard built with Next.js an
 
 ---
 
-### Compress (2026)
-A fast, privacy-focused image compression and resizing tool that runs entirely in your browser using WebAssembly. No data is sent to any server—all processing happens locally on your device.
+### GramGrab (2026)
+Chromium and Firefox MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with Watches in beta, second-login support, and rotate or crop before download.
 
 **Key Details:**
-- Solves pain of oversized or incompatible images by resizing, compressing, and converting entirely in browser
-- No server uploads—preserves privacy and speed
-- Key features: resize by exact dimensions or target file size, adjustable JPEG quality, format conversion (JPEG ↔ PNG), HEIC/HEIF to JPEG conversion
-- Live before/after previews with optimized one-click downloads
-- Core image processing written in Rust and compiled to WebAssembly
-- Uses high-quality Lanczos3 resampling and binary search to hit target file sizes
-- Modern frontend with TanStack Start, React 19, TypeScript, Tailwind CSS v4
-- Clean, responsive, component-driven interface with instant visual feedback
-- Privacy-first: all image decoding, resizing, compression happens locally via browser APIs and WASM
+- Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service
+- Ships Watches in beta to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm, collecting updates in an Inbox, notifying you, or downloading automatically
+- Supports a second Instagram login on Chromium linked from an Incognito window so you can pick which login fetches media or owns a Watch
+- Adds rotation by 90, 180, or 270 degrees and crop before download for both images and videos, alongside batch selection, thumbnails, video frame export, silent-video export, download history, and a dedicated workspace tab
+- Built as a pnpm monorepo on Vite+ with a React and TypeScript popup, strict Effect schemas for Instagram response decoding, and a minimized runner document for media encoding
+- Shares a versioned protocol with the gramgrab CLI and native host, and ships signed self-updating .crx and .xpi GitHub Releases
+- WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close
+
+**Tech Stack:** TypeScript, React, Effect, WebExtensions, CLI, MV3  
+**Links:** [GitHub](https://github.com/zytact/GramGrab)
+
+---
+
+### Tantalus (2026)
+Cross-platform Electron tray app tracking remaining Codex, Claude, and Opencode usage windows, including pooled CLIProxyAPI accounts.
+
+**Key Details:**
+- Runs in the system tray on Linux, macOS, and Windows to show remaining Codex, Claude, and Opencode usage windows across 5-hour, 7-day, and monthly limits
+- Pools direct sign-ins and CLIProxyAPI hub accounts per provider into one average headline figure and tray number, with individual bars for each account
+- Keeps OAuth tokens and API keys inside the Electron main process, locates WSL logins on Windows, and sends only token-free snapshots to the React UI
+- Tracks burn rate per window to flag unusually fast or slow usage, optionally opens idle 5-hour windows, and serves a read-only remote view over LAN or Tailscale
+- Built with Electron, React, TypeScript, and Vite+, shipping Ed25519-signed in-app updates from GitHub Releases for deb, rpm, macOS tarball, and Windows NSIS installs
+
+**Tech Stack:** TypeScript, Electron, React, Vite+  
+**Links:** [GitHub](https://github.com/zytact/tantalus)
+
+---
+
+### is-dl (2026)
+Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright. Ships a Node REST API and CLI, React + TanStack Router web UI, Go Bubble Tea TUI, application and notes tracking, and resume building.
+
+**Key Details:**
+- Scrapes job and internship postings from LinkedIn using Playwright Chromium or an existing CDP browser session, plus Wellfound, Y Combinator, and Unstop, into normalized JSON runs with rule-based AI-agent signal detection
+- Ships three interfaces from one Vite+ monorepo: a Node.js REST API and CLI with SSE live logs and ZIP export, a React + TanStack Router + Tailwind web UI, and a Go Bubble Tea TUI
+- Tracks applications across append-only statuses from applied and screening through interview, offer, rejected, ghosted, and withdrawn, manages per-job YAML and Markdown notes with attachments, and builds tailored LaTeX resumes
+- Installs as a standalone cross-platform CLI with self-updates from GitHub Releases, built-in rate limiting, company blocklists, and saved search profiles
+
+**Tech Stack:** TypeScript, Playwright, React, Go, Bubble Tea, TanStack Router, Vite+  
+**Links:** [GitHub](https://github.com/zytact/is-dl)
+
+---
+
+### pertier (2026)
+Static web app comparing what one turn and one FrontierCode 2.0 task of each AI model costs on subscription tiers versus API pricing, updated daily from a scheduled snapshot.
+
+**Key Details:**
+- Compares per-turn and FrontierCode 2.0 per-task costs across AI subscriptions against direct API pricing so you can see which plans subsidize which models and by how much
+- Filters by subscription plan, model, reasoning effort, and optional limit-reset stretching, keeping every active filter in the URL so any view is shareable
+- Runs as a zero-backend static site built with React 19, TypeScript, Tailwind CSS v4, and Vite+. A daily scheduled job refreshes snapshots from Priors and antigravityreset.net, validates them with ArkType, and redeploys
+
+**Tech Stack:** React, TypeScript, Tailwind, ArkType, Vite+  
+**Links:** [Live](https://pertier.zytact.com) | [GitHub](https://github.com/zytact/pertier)
+
+---
+
+### sift (2026)
+TanStack Start app that sorts a Spotify inbox playlist into your other playlists using NVIDIA NIM suggestions with inline playback.
+
+**Key Details:**
+- Reads tracks from your Spotify inbox playlist alongside the songs already in your other playlists, then asks an NVIDIA NIM model to suggest where each new track belongs
+- Includes inline playback via the Spotify Web Playback SDK so you can audition tracks on the sorting board before approving moves and liking songs
+- Built with TanStack Start, TanStack Router, TanStack Query, React 19, TypeScript, ArkType, and Tailwind CSS v4, with a key-free fake mode for local testing
+
+**Tech Stack:** TanStack Start, TypeScript, Tailwind, Spotify API, NVIDIA NIM, ArkType  
+**Links:** [Live](https://sift-rust.vercel.app)
+
+---
+
+### Compress (2026)
+Browser-based image crop, resize, and compression tool powered by Rust and WebAssembly off the main thread. Crop, target size, format, and quality stay live on one canvas with hold-to-compare and zero server uploads.
+
+**Key Details:**
+- Runs a unified live crop-and-compress canvas where aspect ratios such as 1:1, 4:5, and 16:9, pan and zoom framing, target file size in KB, format, and quality update together in one pass
+- Shows the compressed result right inside the crop box. Hold the compare button or Space to view the original in its place and see what quality traded away
+- Applies EXIF orientation on decode, converts JPEG, PNG, and Apple HEIC or HEIF locally, keeps the smaller of the source or re-encoded pass, and explains when a HEIC-to-JPEG conversion grows in size
+- Runs the Rust and WASM encoder with Lanczos3 resampling and binary search for target file sizes off the main thread and reuses the decoded image across passes
+- Built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui, keeping every image on your device with no server uploads
 
 **Tech Stack:** TanStack Start, TypeScript, Tailwind, Rust, WASM  
 **Links:** [Live](https://compress.zytact.com) | [GitHub](https://github.com/zytact/compress)
+
+---
+
+### Tether (2026)
+Cross-platform Electron tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.
+
+**Key Details:**
+- Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags
+- Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels
+- Displays battery health percentage and plots a battery health graph over time so battery wear is visible in the window
+- Renders a color-coded tray icon that turns green from 80%, amber from 60%, and red below, with quick access to the latest battery reading, settings, and open-at-login
+- Checks GitHub Releases for updates and installs Ed25519-signed bundles in place for deb, rpm, macOS tarball, or Windows NSIS installs, with release notes and automatic relaunch
+
+**Tech Stack:** TypeScript, Electron, React, Vite+  
+**Links:** [GitHub](https://github.com/zytact/tether)
 
 ---
 
@@ -193,34 +303,16 @@ A polished Flutter anime-tracker (Android-first) that syncs a locally stored wat
 
 ---
 
-### RustCharge (2025)
-Rustcharge is a compact, cross-platform battery monitor written in Rust that sends desktop notifications and plays custom sounds when your battery crosses configurable thresholds.
-
-**Key Details:**
-- Lightweight CLI tool that monitors system battery and notifies you when charge goes above or below user-defined percentages
-- Helps prevent overcharging or unexpected shutdowns
-- Key features: real-time monitoring, configurable thresholds (--above, --below), adjustable poll interval (--sec), optional disabling of high/low alerts (--no-above, --no-below)
-- Custom notification sounds (--sound-path) and urgency control on Linux (--urgency)
-- Small, modular Rust codebase with src/main.rs orchestrating a simple polling loop
-- Focused utilities: src/utils/battery_status.rs (battery reading via battery crate) and src/utils/sound.rs (audio playback via rodio)
-- Idiomatic Rust using battery, notify-rust, rodio, and clap; build with cargo build --release
-- Simple design prioritizing low resource usage and ease of extension or daemonization
-
-**Tech Stack:** Rust  
-**Links:** [GitHub](https://github.com/zytact/RustCharge)
-
----
-
 ### Tsukuyomi (2025)
-Tsukuyomi — a lightweight, privacy-first browser extension (React + TypeScript) that lets users manually suspend tabs to free memory and speed up their browser.
+A lightweight, privacy-first browser extension built with React and TypeScript that lets users manually suspend tabs to free memory and speed up their browser.
 
 **Key Details:**
 - Solves browser bloat by suspending inactive tabs on demand
 - Keeps tabs available while drastically reducing memory footprint
 - Clean, focused UI listing open tabs with favicons and titles
 - Supports single-click suspension and Shift+click range suspension for bulk cleanup
-- Cross‑browser compatibility handling Chrome and Firefox extension API differences
-- Privacy-first: works entirely offline with no telemetry or tracking
+- Handles Chrome and Firefox extension API differences across Chromium browsers and Firefox
+- Works entirely offline with no telemetry or tracking
 - Modern web tooling: React 19, TypeScript, Vite, Bun-friendly scripts, Tailwind
 
 **Tech Stack:** TypeScript, React  
@@ -232,6 +324,7 @@ Tsukuyomi — a lightweight, privacy-first browser extension (React + TypeScript
 
 | Project | PR | Description | Status |
 |---------|-----|-------------|--------|
+| [pingdotgg/t3code](https://github.com/pingdotgg/t3code) | [#12567](https://github.com/pingdotgg/t3code/pull/12567) | fix(desktop): raise the window when a thread notification is clicked | Merged (Oct 2026) |
 | [metabrainz/picard](https://github.com/metabrainz/picard) | [#2563](https://github.com/metabrainz/picard/pull/2563) | PICARD-2025: Add file path to metadatabox | Merged (Dec 2024) |
 | [metabrainz/picard](https://github.com/metabrainz/picard) | [#2548](https://github.com/metabrainz/picard/pull/2548) | PICARD-3000: Fix Children's Music display bug | Merged (Nov 2024) |
 
