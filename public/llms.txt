@@ -163,7 +163,7 @@ An AI-powered, full-stack inventory management dashboard built with Next.js and 
 ---
 
 ### GramGrab (2026)
-Cross-browser (Chromium + Firefox) Manifest V3 extension and optional CLI for downloading Instagram media (posts, carousels, reels, stories, highlights, Instants, profile pictures) and WhatsApp Web Statuses, with Watches, second-login support, and rotate/crop before download.
+Cross-browser (Chromium + Firefox) MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with Watches, second-login support, and rotate/crop before download.
 
 **Key Details:**
 - Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service
@@ -173,7 +173,7 @@ Cross-browser (Chromium + Firefox) Manifest V3 extension and optional CLI for do
 - Built as a pnpm monorepo on Vite+ with a React + TypeScript popup, strict Effect schemas for Instagram response decoding, a minimized runner document for media encoding, a versioned protocol shared with the gramgrab CLI and native host, and signed self-updating .crx and .xpi GitHub Releases
 - WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close
 
-**Tech Stack:** TypeScript, React, Effect, WebExtensions, MV3, CLI  
+**Tech Stack:** TypeScript, React, Effect, WebExtensions, CLI, MV3  
 **Links:** [GitHub](https://github.com/zytact/GramGrab)
 
 ---
@@ -194,7 +194,7 @@ Cross-platform Electron tray app tracking remaining Codex, Claude, and Opencode 
 ---
 
 ### is-dl (2026)
-Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright, featuring a Node REST API and CLI, React web UI, Go Bubble Tea TUI, application/notes tracking, and resume building.
+Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright, shipping a Node REST API and CLI, React + TanStack Router web UI, Go Bubble Tea TUI, application/notes tracking, and resume building.
 
 **Key Details:**
 - Scrapes job and internship postings from LinkedIn (via Playwright Chromium or an existing CDP browser session), Wellfound, Y Combinator, and Unstop into normalized JSON runs with rule-based AI-agent signal detection
@@ -225,7 +225,7 @@ TanStack Start app that sorts a Spotify inbox playlist into your other playlists
 
 **Key Details:**
 - Reads tracks from your Spotify inbox playlist alongside the songs already in your other playlists, then asks an NVIDIA NIM model to suggest where each new track belongs
-- Includes inline playback via the Spotify Web Playback SDK so you can audition tracks directly on the sorting board before approving moves and liking songs
+- Includes inline playback via the Spotify Web Playback SDK so you can audition tracks on the sorting board before approving moves and liking songs
 - Built with TanStack Start, TanStack Router, TanStack Query, React 19, TypeScript, ArkType, and Tailwind CSS v4, with a key-free fake mode for local testing
 
 **Tech Stack:** TanStack Start, TypeScript, Tailwind, Spotify API, NVIDIA NIM, ArkType  
@@ -254,7 +254,7 @@ Cross-platform Electron tray app for Linux, macOS, and Windows that sends batter
 **Key Details:**
 - Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags
 - Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels
-- Displays battery health percentage and plots a battery health graph over time so battery wear is visible directly in the window
+- Displays battery health percentage and plots a battery health graph over time so battery wear is visible in the window
 - Renders a color-coded tray icon (green from 80%, amber from 60%, red below) with quick access to the latest battery reading, settings, and open-at-login
 - Checks GitHub Releases for updates and installs Ed25519-signed bundles in place (deb, rpm, macOS tarball, or Windows NSIS installer) with release notes and automatic relaunch
 

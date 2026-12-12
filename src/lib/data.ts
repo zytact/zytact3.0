@@ -117,14 +117,14 @@ export const projects = [
         id: 'gramgrab',
         title: 'GramGrab',
         description:
-            'Cross-browser (Chromium + Firefox) Manifest V3 extension and optional CLI for downloading Instagram media (posts, carousels, reels, stories, highlights, Instants, profile pictures) and WhatsApp Web Statuses, with Watches, second-login support, and rotate/crop before download.',
+            'Cross-browser (Chromium + Firefox) MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with Watches, second-login support, and rotate/crop before download.',
         fullDescription: `• Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service.
 • Ships Watches (Beta) to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm, collecting updates in an Inbox, notifying you, or downloading automatically.
 • Supports a second Instagram login on Chromium linked from an Incognito window so you can pick which login fetches media or owns a Watch.
 • Adds rotate (90, 180, or 270 degrees) and crop before download for both images and videos, alongside batch selection, thumbnails, video frame export, silent-video export, download history, and a dedicated workspace tab.
 • Built as a pnpm monorepo on Vite+ with a React + TypeScript popup, strict Effect schemas for Instagram response decoding, a minimized runner document for media encoding, a versioned protocol shared with the gramgrab CLI and native host, and signed self-updating .crx and .xpi GitHub Releases.
 • WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close.`,
-        tags: ['TypeScript', 'React', 'Effect', 'WebExtensions', 'MV3', 'CLI'],
+        tags: ['TypeScript', 'React', 'Effect', 'WebExtensions', 'CLI', 'MV3'],
         year: 2026,
         github: 'https://github.com/zytact/GramGrab',
         featured: true,
@@ -148,7 +148,7 @@ export const projects = [
         id: 'is-dl',
         title: 'is-dl',
         description:
-            'Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright, featuring a Node REST API and CLI, React web UI, Go Bubble Tea TUI, application/notes tracking, and resume building.',
+            'Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright, shipping a Node REST API and CLI, React + TanStack Router web UI, Go Bubble Tea TUI, application/notes tracking, and resume building.',
         fullDescription: `• Scrapes job and internship postings from LinkedIn (via Playwright Chromium or an existing CDP browser session), Wellfound, Y Combinator, and Unstop into normalized JSON runs with rule-based AI-agent signal detection.
 • Ships three interfaces from one Vite+ monorepo: a Node.js REST API and CLI with SSE live logs and ZIP export, a React + TanStack Router + Tailwind web UI, and a Go Bubble Tea TUI.
 • Tracks applications with append-only statuses (applied, screening, interview, offer, rejected, ghosted, withdrawn), manages per-job YAML/Markdown notes with attachments, and builds tailored LaTeX resumes.
@@ -178,7 +178,7 @@ export const projects = [
         description:
             'TanStack Start app that sorts a Spotify inbox playlist into your other playlists using NVIDIA NIM suggestions with inline playback.',
         fullDescription: `• Reads tracks from your Spotify inbox playlist alongside the songs already in your other playlists, then asks an NVIDIA NIM model to suggest where each new track belongs.
-• Includes inline playback via the Spotify Web Playback SDK so you can audition tracks directly on the sorting board before approving moves and liking songs.
+• Includes inline playback via the Spotify Web Playback SDK so you can audition tracks on the sorting board before approving moves and liking songs.
 • Built with TanStack Start, TanStack Router, TanStack Query, React 19, TypeScript, ArkType, and Tailwind CSS v4, with a key-free fake mode for local testing.`,
         tags: ['TanStack Start', 'TypeScript', 'Tailwind', 'Spotify API', 'NVIDIA NIM', 'ArkType'],
         year: 2026,
@@ -208,7 +208,7 @@ export const projects = [
             'Cross-platform Electron tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.',
         fullDescription: `• Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags.
 • Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels.
-• Displays battery health percentage and plots a battery health graph over time so battery wear is visible directly in the window.
+• Displays battery health percentage and plots a battery health graph over time so battery wear is visible in the window.
 • Renders a color-coded tray icon (green from 80%, amber from 60%, red below) with quick access to the latest battery reading, settings, and open-at-login.
 • Checks GitHub Releases for updates and installs Ed25519-signed bundles in place (deb, rpm, macOS tarball, or Windows NSIS installer) with release notes and automatic relaunch.`,
         tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
@@ -254,11 +254,11 @@ export const projects = [
         id: 'tsukuyomi',
         title: 'Tsukuyomi',
         description:
-            'Tsukuyomi — a lightweight, privacy-first browser extension (React + TypeScript) that lets users manually suspend tabs to free memory and speed up their browser.',
+            'A lightweight, privacy-first browser extension (React + TypeScript) that lets users manually suspend tabs to free memory and speed up their browser.',
         fullDescription: `• Solves browser bloat by letting users suspend inactive tabs on demand, keeping tabs available while drastically reducing their memory footprint.
 • Clean, focused UI that lists open tabs with favicons and titles, supports single-click suspension and Shift+click range suspension for bulk cleanup.
 • Cross‑browser compatibility: handles differences between Chrome and Firefox extension APIs so the same codebase works across Chromium browsers and Firefox.
-• Privacy-first design: works entirely offline with no telemetry or tracking — ideal for users who care about control and data safety.
+• Privacy-first design: works entirely offline with no telemetry or tracking, built for users who care about control and data safety.
 • Built with modern web tooling for fast iteration and small bundles: React 19, TypeScript, Vite, Bun-friendly scripts, Tailwind for utility-first styling.`,
         tags: ['TypeScript', 'React'],
         year: 2025,
