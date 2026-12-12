@@ -34,8 +34,13 @@ const connect = async (url) => {
     });
     let nextId = 0;
     const pending = new Map();
+    const listeners = new Map();
     socket.addEventListener('message', (event) => {
         const message = JSON.parse(event.data);
+        if (message.method) {
+            for (const fn of listeners.get(message.method) ?? []) fn(message.params);
+            return;
+        }
         const waiter = pending.get(message.id);
         if (!waiter) return;
         pending.delete(message.id);
@@ -48,7 +53,23 @@ const connect = async (url) => {
             pending.set(id, { resolve, reject });
             socket.send(JSON.stringify({ id, method, params }));
         });
-    return { send, close: () => socket.close() };
+    const once = (method, ms = 20000) =>
+        new Promise((resolve, reject) => {
+            const set = listeners.get(method) ?? new Set();
+            listeners.set(method, set);
+            const timer = setTimeout(() => {
+                set.delete(handler);
+                reject(new Error(`Timed out waiting for ${method} after ${ms}ms`));
+            }, ms);
+            timer.unref?.();
+            const handler = (params) => {
+                clearTimeout(timer);
+                set.delete(handler);
+                resolve(params);
+            };
+            set.add(handler);
+        });
+    return { send, once, close: () => socket.close() };
 };
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -75,7 +96,7 @@ const matches = (selector) => {
 
 const find = (selector) => `${matches(selector)}[0]`;
 
-const box = (selector, forceScroll = false) => `(() => {
+const centerOf = (selector, forceScroll = false) => `(() => {
     const el = ${find(selector)};
     if (!el) return null;
     let r = el.getBoundingClientRect();
@@ -90,7 +111,7 @@ const box = (selector, forceScroll = false) => `(() => {
 const waitFor = async (cdp, selector, ms = 10000, forceScroll = false) => {
     const deadline = Date.now() + ms;
     while (Date.now() < deadline) {
-        const point = await evaluate(cdp, box(selector, forceScroll));
+        const point = await evaluate(cdp, centerOf(selector, forceScroll));
         if (point) return point;
         await sleep(150);
     }
@@ -140,16 +161,13 @@ const run = async () => {
     try {
         switch (command) {
             case 'open': {
+                await cdp.send('Page.enable');
+                const loaded = cdp.once('Page.loadEventFired', 20000);
                 const nav = await cdp.send('Page.navigate', {
                     url: `http://localhost:${appPort}${args[0] ?? '/'}`,
                 });
                 if (nav?.errorText) throw new Error(`Navigation failed: ${nav.errorText}`);
-                await sleep(250);
-                const deadline = Date.now() + 20000;
-                while ((await evaluate(cdp, 'document.readyState')) !== 'complete') {
-                    if (Date.now() > deadline) throw new Error('Page did not finish loading');
-                    await sleep(150);
-                }
+                await loaded;
                 console.log(await evaluate(cdp, 'location.href'));
                 return;
             }

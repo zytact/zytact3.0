@@ -117,12 +117,13 @@ export const projects = [
         id: 'gramgrab',
         title: 'GramGrab',
         description:
-            'Cross-browser (Chromium + Firefox) MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with Watches, second-login support, and rotate/crop before download.',
+            'Chromium and Firefox MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with Watches in beta, second-login support, and rotate or crop before download.',
         fullDescription: `• Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service.
-• Ships Watches (Beta) to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm, collecting updates in an Inbox, notifying you, or downloading automatically.
+• Ships Watches in beta to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm, collecting updates in an Inbox, notifying you, or downloading automatically.
 • Supports a second Instagram login on Chromium linked from an Incognito window so you can pick which login fetches media or owns a Watch.
-• Adds rotate (90, 180, or 270 degrees) and crop before download for both images and videos, alongside batch selection, thumbnails, video frame export, silent-video export, download history, and a dedicated workspace tab.
-• Built as a pnpm monorepo on Vite+ with a React + TypeScript popup, strict Effect schemas for Instagram response decoding, a minimized runner document for media encoding, a versioned protocol shared with the gramgrab CLI and native host, and signed self-updating .crx and .xpi GitHub Releases.
+• Adds rotation by 90, 180, or 270 degrees and crop before download for both images and videos, alongside batch selection, thumbnails, video frame export, silent-video export, download history, and a dedicated workspace tab.
+• Built as a pnpm monorepo on Vite+ with a React and TypeScript popup, strict Effect schemas for Instagram response decoding, and a minimized runner document for media encoding.
+• Shares a versioned protocol with the gramgrab CLI and native host, and ships signed self-updating .crx and .xpi GitHub Releases.
 • WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close.`,
         tags: ['TypeScript', 'React', 'Effect', 'WebExtensions', 'CLI', 'MV3'],
         year: 2026,
@@ -136,9 +137,9 @@ export const projects = [
             'Cross-platform Electron tray app tracking remaining Codex, Claude, and Opencode usage windows, including pooled CLIProxyAPI accounts.',
         fullDescription: `• Runs in the system tray on Linux, macOS, and Windows to show remaining Codex, Claude, and Opencode usage windows across 5-hour, 7-day, and monthly limits.
 • Pools direct sign-ins and CLIProxyAPI hub accounts per provider into one average headline figure and tray number, with individual bars for each account.
-• Keeps OAuth tokens and API keys inside the Electron main process (and locates WSL logins on Windows) while sending only token-free snapshots to the React UI.
+• Keeps OAuth tokens and API keys inside the Electron main process, locates WSL logins on Windows, and sends only token-free snapshots to the React UI.
 • Tracks burn rate per window to flag unusually fast or slow usage, optionally opens idle 5-hour windows, and serves a read-only remote view over LAN or Tailscale.
-• Built with Electron, React, TypeScript, and Vite+, shipping Ed25519-signed in-app updates from GitHub Releases (deb, rpm, macOS tarball, and Windows NSIS installer).`,
+• Built with Electron, React, TypeScript, and Vite+, shipping Ed25519-signed in-app updates from GitHub Releases for deb, rpm, macOS tarball, and Windows NSIS installs.`,
         tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
         year: 2026,
         github: 'https://github.com/zytact/tantalus',
@@ -148,10 +149,10 @@ export const projects = [
         id: 'is-dl',
         title: 'is-dl',
         description:
-            'Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright, shipping a Node REST API and CLI, React + TanStack Router web UI, Go Bubble Tea TUI, application/notes tracking, and resume building.',
-        fullDescription: `• Scrapes job and internship postings from LinkedIn (via Playwright Chromium or an existing CDP browser session), Wellfound, Y Combinator, and Unstop into normalized JSON runs with rule-based AI-agent signal detection.
+            'Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright. Ships a Node REST API and CLI, React + TanStack Router web UI, Go Bubble Tea TUI, application and notes tracking, and resume building.',
+        fullDescription: `• Scrapes job and internship postings from LinkedIn using Playwright Chromium or an existing CDP browser session, plus Wellfound, Y Combinator, and Unstop, into normalized JSON runs with rule-based AI-agent signal detection.
 • Ships three interfaces from one Vite+ monorepo: a Node.js REST API and CLI with SSE live logs and ZIP export, a React + TanStack Router + Tailwind web UI, and a Go Bubble Tea TUI.
-• Tracks applications with append-only statuses (applied, screening, interview, offer, rejected, ghosted, withdrawn), manages per-job YAML/Markdown notes with attachments, and builds tailored LaTeX resumes.
+• Tracks applications across append-only statuses from applied and screening through interview, offer, rejected, ghosted, and withdrawn, manages per-job YAML and Markdown notes with attachments, and builds tailored LaTeX resumes.
 • Installs as a standalone cross-platform CLI with self-updates from GitHub Releases, built-in rate limiting, company blocklists, and saved search profiles.`,
         tags: ['TypeScript', 'Playwright', 'React', 'Go', 'Bubble Tea', 'TanStack Router', 'Vite+'],
         year: 2026,
@@ -163,9 +164,9 @@ export const projects = [
         title: 'pertier',
         description:
             'Static web app comparing what one turn and one FrontierCode 2.0 task of each AI model costs on subscription tiers versus API pricing, updated daily from a scheduled snapshot.',
-        fullDescription: `• Compares per-turn and per-task (FrontierCode 2.0) costs across AI subscriptions against direct API pricing so you can see which plans subsidize which models and by how much.
+        fullDescription: `• Compares per-turn and FrontierCode 2.0 per-task costs across AI subscriptions against direct API pricing so you can see which plans subsidize which models and by how much.
 • Filters by subscription plan, model, reasoning effort, and optional limit-reset stretching, keeping every active filter in the URL so any view is shareable.
-• Runs as a zero-backend static site built with React 19, TypeScript, Tailwind CSS v4, and Vite+; a daily scheduled job refreshes snapshots from Priors and antigravityreset.net, validates them with ArkType, and redeploys.`,
+• Runs as a zero-backend static site built with React 19, TypeScript, Tailwind CSS v4, and Vite+. A daily scheduled job refreshes snapshots from Priors and antigravityreset.net, validates them with ArkType, and redeploys.`,
         tags: ['React', 'TypeScript', 'Tailwind', 'ArkType', 'Vite+'],
         year: 2026,
         link: 'https://pertier.zytact.com',
@@ -190,10 +191,10 @@ export const projects = [
         title: 'Compress',
         description:
             'Browser-based image crop, resize, and compression tool powered by Rust and WebAssembly off the main thread. Crop, target size, format, and quality stay live on one canvas with hold-to-compare and zero server uploads.',
-        fullDescription: `• Runs a unified live crop-and-compress canvas where aspect ratios (1:1, 4:5, 16:9, and more), pan/zoom framing, target file size in KB, format, and quality update together in one pass.
-• Shows the compressed result right inside the crop box; hold the compare button or Space to view the original in its place and see what quality traded away.
-• Applies EXIF orientation on decode, converts JPEG, PNG, and Apple HEIC/HEIF locally, keeps the smaller of the source or re-encoded pass, and explains when a HEIC-to-JPEG conversion grows in size.
-• Runs the Rust/WASM encoder (Lanczos3 resampling and binary search for target file sizes) off the main thread and reuses the decoded image across passes.
+        fullDescription: `• Runs a unified live crop-and-compress canvas where aspect ratios such as 1:1, 4:5, and 16:9, pan and zoom framing, target file size in KB, format, and quality update together in one pass.
+• Shows the compressed result right inside the crop box. Hold the compare button or Space to view the original in its place and see what quality traded away.
+• Applies EXIF orientation on decode, converts JPEG, PNG, and Apple HEIC or HEIF locally, keeps the smaller of the source or re-encoded pass, and explains when a HEIC-to-JPEG conversion grows in size.
+• Runs the Rust and WASM encoder with Lanczos3 resampling and binary search for target file sizes off the main thread and reuses the decoded image across passes.
 • Built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui, keeping every image on your device with no server uploads.`,
         tags: ['TanStack Start', 'TypeScript', 'Tailwind', 'Rust', 'WASM'],
         year: 2026,
@@ -209,8 +210,8 @@ export const projects = [
         fullDescription: `• Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags.
 • Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels.
 • Displays battery health percentage and plots a battery health graph over time so battery wear is visible in the window.
-• Renders a color-coded tray icon (green from 80%, amber from 60%, red below) with quick access to the latest battery reading, settings, and open-at-login.
-• Checks GitHub Releases for updates and installs Ed25519-signed bundles in place (deb, rpm, macOS tarball, or Windows NSIS installer) with release notes and automatic relaunch.`,
+• Renders a color-coded tray icon that turns green from 80%, amber from 60%, and red below, with quick access to the latest battery reading, settings, and open-at-login.
+• Checks GitHub Releases for updates and installs Ed25519-signed bundles in place for deb, rpm, macOS tarball, or Windows NSIS installs, with release notes and automatic relaunch.`,
         tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
         year: 2026,
         github: 'https://github.com/zytact/tether',
@@ -254,11 +255,11 @@ export const projects = [
         id: 'tsukuyomi',
         title: 'Tsukuyomi',
         description:
-            'A lightweight, privacy-first browser extension (React + TypeScript) that lets users manually suspend tabs to free memory and speed up their browser.',
+            'A lightweight, privacy-first browser extension built with React and TypeScript that lets users manually suspend tabs to free memory and speed up their browser.',
         fullDescription: `• Solves browser bloat by letting users suspend inactive tabs on demand, keeping tabs available while drastically reducing their memory footprint.
 • Clean, focused UI that lists open tabs with favicons and titles, supports single-click suspension and Shift+click range suspension for bulk cleanup.
-• Cross‑browser compatibility: handles differences between Chrome and Firefox extension APIs so the same codebase works across Chromium browsers and Firefox.
-• Privacy-first design: works entirely offline with no telemetry or tracking, built for users who care about control and data safety.
+• Handles differences between Chrome and Firefox extension APIs so the same codebase works across Chromium browsers and Firefox.
+• Works entirely offline with no telemetry or tracking, built for users who care about control and data safety.
 • Built with modern web tooling for fast iteration and small bundles: React 19, TypeScript, Vite, Bun-friendly scripts, Tailwind for utility-first styling.`,
         tags: ['TypeScript', 'React'],
         year: 2025,
