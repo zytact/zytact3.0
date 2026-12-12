@@ -66,7 +66,7 @@ export const projects = [
             'Vitest',
         ],
         year: 2026,
-        github: 'https://system.zytact.com',
+        link: 'https://system.zytact.com',
         featured: true,
     },
     {
@@ -77,14 +77,7 @@ export const projects = [
         fullDescription: `• Strokeshare is a polished, production-oriented web drawing application that demonstrates building complex interactive experiences in the browser. It uses Next.js and React with TypeScript to deliver a responsive UI and Konva/react-konva for a high-performance, GPU-accelerated canvas. The app supports freehand drawing, shapes (rectangles/circles/arrows), text editing, image import, pan/zoom, and a transformer-based selection UX for moving/resizing objects.
 • Core product capabilities include a robust undo/redo history persisted to localStorage, full canvas import/export (PNG, SVG, and a structured project format .str), and an export pipeline that supports optional background rendering and embedded images. The app uses the File System Access API with fallbacks to deliver a seamless save/load experience across browsers.
 • Engineering highlights: a centralized Zustand store for deterministic state and history management; careful Konva integration for touch and mouse input; a custom eraser that computes proximity to lines/shapes for accurate erasure; performant serialization to SVG with image defs; and modular UI built from Radix + Tailwind primitives for accessibility and composability. The design balances feature depth with a concise code structure so the app is maintainable and extensible.`,
-        tags: [
-            'Next.js',
-            'TypeScript',
-            'Tailwind',
-            'Shadcn UI',
-            'React Konva',
-            'Vitest',
-        ],
+        tags: ['Next.js', 'TypeScript', 'Tailwind', 'Shadcn UI', 'React Konva', 'Vitest'],
         year: 2025,
         link: 'https://strokeshare.zytact.com',
         github: 'https://github.com/zytact/strokeshare',
@@ -124,32 +117,103 @@ export const projects = [
         id: 'gramgrab',
         title: 'GramGrab',
         description:
-            'A cross-browser (Chrome + Firefox) Manifest V3 extension that downloads Instagram media (posts, carousels, reels, stories, highlights, Instants, profile pictures) and captures the WhatsApp Web Status you are viewing, with batch selection, previews, frame export, and download history.',
-        fullDescription: `• GramGrab is a browser extension that downloads media straight from your own logged-in session: Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures, plus the WhatsApp Web Status currently on screen. No backend, no third-party service.
-• Because it uses your authenticated browser session, it also reaches content from private accounts you already follow.
-• Architecture: a pnpm monorepo with a React + TypeScript popup, an MV3 background worker built on a handler registry, a minimized runner document for media work service workers cannot do (video frame export, silent-video re-encode), and a versioned protocol package shared with an optional local CLI and native host.
-• Instagram responses decode through strict Effect schemas, so a changed response shape fails loudly with a clear "needs an update" message instead of corrupting output. URL routing and normalization are handled by one pipeline; errors carry stable symbolic codes with action-led recovery.
-• WhatsApp capture is deliberately narrow: no permanent content script and no WhatsApp host permission. A one-shot isolated-world script is injected only when you invoke the extension, media is held in memory, and it is released on download, on failure, on popup close, or after 10 minutes.
-• Also ships a workspace tab for large result sets, download history, dark/light theming, and cached multi-target build and packaging scripts producing separate Chromium and Firefox manifests from one source.`,
-        tags: ['TypeScript', 'React', 'Effect', 'WebExtensions', 'MV3'],
+            'Cross-browser (Chromium + Firefox) Manifest V3 extension and optional CLI for downloading Instagram media (posts, carousels, reels, stories, highlights, Instants, profile pictures) and WhatsApp Web Statuses, with Watches, second-login support, and rotate/crop before download.',
+        fullDescription: `• Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service.
+• Ships Watches (Beta) to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm, collecting updates in an Inbox, notifying you, or downloading automatically.
+• Supports a second Instagram login on Chromium linked from an Incognito window so you can pick which login fetches media or owns a Watch.
+• Adds rotate (90, 180, or 270 degrees) and crop before download for both images and videos, alongside batch selection, thumbnails, video frame export, silent-video export, download history, and a dedicated workspace tab.
+• Built as a pnpm monorepo on Vite+ with a React + TypeScript popup, strict Effect schemas for Instagram response decoding, a minimized runner document for media encoding, a versioned protocol shared with the gramgrab CLI and native host, and signed self-updating .crx and .xpi GitHub Releases.
+• WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close.`,
+        tags: ['TypeScript', 'React', 'Effect', 'WebExtensions', 'MV3', 'CLI'],
         year: 2026,
         github: 'https://github.com/zytact/GramGrab',
         featured: true,
     },
     {
+        id: 'tantalus',
+        title: 'Tantalus',
+        description:
+            'Cross-platform Electron tray app tracking remaining Codex, Claude, and Opencode usage windows, including pooled CLIProxyAPI accounts.',
+        fullDescription: `• Runs in the system tray on Linux, macOS, and Windows to show remaining Codex, Claude, and Opencode usage windows across 5-hour, 7-day, and monthly limits.
+• Pools direct sign-ins and CLIProxyAPI hub accounts per provider into one average headline figure and tray number, with individual bars for each account.
+• Keeps OAuth tokens and API keys inside the Electron main process (and locates WSL logins on Windows) while sending only token-free snapshots to the React UI.
+• Tracks burn rate per window to flag unusually fast or slow usage, optionally opens idle 5-hour windows, and serves a read-only remote view over LAN or Tailscale.
+• Built with Electron, React, TypeScript, and Vite+, shipping Ed25519-signed in-app updates from GitHub Releases (deb, rpm, macOS tarball, and Windows NSIS installer).`,
+        tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
+        year: 2026,
+        github: 'https://github.com/zytact/tantalus',
+        featured: true,
+    },
+    {
+        id: 'is-dl',
+        title: 'is-dl',
+        description:
+            'Vite+ monorepo scraping LinkedIn, Wellfound, Y Combinator, and Unstop with Playwright, featuring a Node REST API and CLI, React web UI, Go Bubble Tea TUI, application/notes tracking, and resume building.',
+        fullDescription: `• Scrapes job and internship postings from LinkedIn (via Playwright Chromium or an existing CDP browser session), Wellfound, Y Combinator, and Unstop into normalized JSON runs with rule-based AI-agent signal detection.
+• Ships three interfaces from one Vite+ monorepo: a Node.js REST API and CLI with SSE live logs and ZIP export, a React + TanStack Router + Tailwind web UI, and a Go Bubble Tea TUI.
+• Tracks applications with append-only statuses (applied, screening, interview, offer, rejected, ghosted, withdrawn), manages per-job YAML/Markdown notes with attachments, and builds tailored LaTeX resumes.
+• Installs as a standalone cross-platform CLI with self-updates from GitHub Releases, built-in rate limiting, company blocklists, and saved search profiles.`,
+        tags: ['TypeScript', 'Playwright', 'React', 'Go', 'Bubble Tea', 'TanStack Router', 'Vite+'],
+        year: 2026,
+        github: 'https://github.com/zytact/is-dl',
+        featured: true,
+    },
+    {
+        id: 'pertier',
+        title: 'pertier',
+        description:
+            'Static web app comparing what one turn and one FrontierCode 2.0 task of each AI model costs on subscription tiers versus API pricing, updated daily from a scheduled snapshot.',
+        fullDescription: `• Compares per-turn and per-task (FrontierCode 2.0) costs across AI subscriptions against direct API pricing so you can see which plans subsidize which models and by how much.
+• Filters by subscription plan, model, reasoning effort, and optional limit-reset stretching, keeping every active filter in the URL so any view is shareable.
+• Runs as a zero-backend static site built with React 19, TypeScript, Tailwind CSS v4, and Vite+; a daily scheduled job refreshes snapshots from Priors and antigravityreset.net, validates them with ArkType, and redeploys.`,
+        tags: ['React', 'TypeScript', 'Tailwind', 'ArkType', 'Vite+'],
+        year: 2026,
+        link: 'https://pertier.zytact.com',
+        github: 'https://github.com/zytact/pertier',
+        featured: false,
+    },
+    {
+        id: 'sift',
+        title: 'sift',
+        description:
+            'TanStack Start app that sorts a Spotify inbox playlist into your other playlists using NVIDIA NIM suggestions with inline playback.',
+        fullDescription: `• Reads tracks from your Spotify inbox playlist alongside the songs already in your other playlists, then asks an NVIDIA NIM model to suggest where each new track belongs.
+• Includes inline playback via the Spotify Web Playback SDK so you can audition tracks directly on the sorting board before approving moves and liking songs.
+• Built with TanStack Start, TanStack Router, TanStack Query, React 19, TypeScript, ArkType, and Tailwind CSS v4, with a key-free fake mode for local testing.`,
+        tags: ['TanStack Start', 'TypeScript', 'Tailwind', 'Spotify API', 'NVIDIA NIM', 'ArkType'],
+        year: 2026,
+        link: 'https://sift-rust.vercel.app',
+        featured: false,
+    },
+    {
         id: 'compress',
         title: 'Compress',
         description:
-            'A fast, privacy-focused image compression and resizing tool that runs entirely in your browser using WebAssembly. No data is sent to any server—all processing happens locally on your device.',
-        fullDescription: `• Solves the common pain of oversized or incompatible images by letting users resize, compress, and convert images entirely in the browser—without uploading files to a server, preserving privacy and speed.
-• Key features: resize by exact dimensions or target file size, adjustable JPEG quality, format conversion (JPEG ↔ PNG), HEIC/HEIF to JPEG conversion, live before/after previews, and optimized one-click downloads.
-• Performance-focused implementation: core image processing is written in Rust and compiled to WebAssembly, using high-quality Lanczos3 resampling and binary search to efficiently hit target file sizes.
-• Modern frontend architecture: built with TanStack Start, React 19, and TypeScript, using Tailwind CSS v4 and shadcn/ui for a clean, responsive, component-driven interface with instant visual feedback.
-• Privacy-first design: all image decoding, resizing, compression, and conversion happens locally on the user’s device via browser APIs and WASM—no server-side uploads, storage, or tracking required.`,
+            'Browser-based image crop, resize, and compression tool powered by Rust and WebAssembly off the main thread. Crop, target size, format, and quality stay live on one canvas with hold-to-compare and zero server uploads.',
+        fullDescription: `• Runs a unified live crop-and-compress canvas where aspect ratios (1:1, 4:5, 16:9, and more), pan/zoom framing, target file size in KB, format, and quality update together in one pass.
+• Shows the compressed result right inside the crop box; hold the compare button or Space to view the original in its place and see what quality traded away.
+• Applies EXIF orientation on decode, converts JPEG, PNG, and Apple HEIC/HEIF locally, keeps the smaller of the source or re-encoded pass, and explains when a HEIC-to-JPEG conversion grows in size.
+• Runs the Rust/WASM encoder (Lanczos3 resampling and binary search for target file sizes) off the main thread and reuses the decoded image across passes.
+• Built with TanStack Start, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui, keeping every image on your device with no server uploads.`,
         tags: ['TanStack Start', 'TypeScript', 'Tailwind', 'Rust', 'WASM'],
         year: 2026,
         link: 'https://compress.zytact.com',
         github: 'https://github.com/zytact/compress',
+        featured: false,
+    },
+    {
+        id: 'tether',
+        title: 'Tether',
+        description:
+            'Cross-platform Electron tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.',
+        fullDescription: `• Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags.
+• Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels.
+• Displays battery health percentage and plots a battery health graph over time so battery wear is visible directly in the window.
+• Renders a color-coded tray icon (green from 80%, amber from 60%, red below) with quick access to the latest battery reading, settings, and open-at-login.
+• Checks GitHub Releases for updates and installs Ed25519-signed bundles in place (deb, rpm, macOS tarball, or Windows NSIS installer) with release notes and automatic relaunch.`,
+        tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
+        year: 2026,
+        github: 'https://github.com/zytact/tether',
         featured: false,
     },
     {
@@ -187,21 +251,6 @@ export const projects = [
         featured: true,
     },
     {
-        id: 'rustcharge',
-        title: 'RustCharge',
-        description:
-            'Rustcharge is a compact, cross-platform battery monitor written in Rust that sends desktop notifications and plays custom sounds when your battery crosses configurable thresholds.',
-        fullDescription: `• Purpose: Lightweight CLI tool that monitors system battery and notifies you when charge goes above or below user-defined percentages, helping prevent overcharging or unexpected shutdowns.
- • Key features: real-time monitoring, configurable thresholds (--above, --below), adjustable poll interval (--sec), optional disabling of high/low alerts (--no-above, --no-below), custom notification sounds (--sound-path), and urgency control on Linux (--urgency).
- • Implementation: small, modular Rust codebase with src/main.rs orchestrating a simple polling loop and two focused utilities src/utils/battery_status.rs (battery reading via the battery crate) and src/utils/sound.rs (audio playback via rodio).
- • Tech stack: idiomatic Rust using battery, notify-rust, rodio, and clap; build with cargo build --release.
- • Design tradeoffs: prioritizes simplicity and low resource usage — a periodic loop checks battery state and triggers notifications, avoiding heavy background services while remaining easy to extend or daemonize.`,
-        tags: ['Rust'],
-        year: 2025,
-        github: 'https://github.com/zytact/RustCharge',
-        featured: false,
-    },
-    {
         id: 'tsukuyomi',
         title: 'Tsukuyomi',
         description:
@@ -211,7 +260,7 @@ export const projects = [
 • Cross‑browser compatibility: handles differences between Chrome and Firefox extension APIs so the same codebase works across Chromium browsers and Firefox.
 • Privacy-first design: works entirely offline with no telemetry or tracking — ideal for users who care about control and data safety.
 • Built with modern web tooling for fast iteration and small bundles: React 19, TypeScript, Vite, Bun-friendly scripts, Tailwind for utility-first styling.`,
-        tags: ['Typescript', 'React'],
+        tags: ['TypeScript', 'React'],
         year: 2025,
         github: 'https://github.com/zytact/tsukuyomi',
         featured: false,
@@ -261,6 +310,18 @@ export const techStack = [
 ] as const satisfies ReadonlyArray<TechItem>;
 
 export const openSourcePRs = [
+    {
+        id: 't3code-12567',
+        title: 'fix(desktop): raise the window when a thread notification is clicked',
+        description: 'Bug Fix',
+        repo: 'pingdotgg/t3code',
+        repoUrl: 'https://github.com/pingdotgg/t3code',
+        prUrl: 'https://github.com/pingdotgg/t3code/pull/12567',
+        prNumber: 12567,
+        status: 'merged',
+        date: '2026-10-20',
+        featured: true,
+    },
     {
         id: 'picard-2025',
         title: 'PICARD-2025: Add file path to metadatabox',
@@ -366,14 +427,7 @@ export const experiences = [
         period: 'June - July 2025',
         description:
             'Worked under Dr. Ram Kumar Karsh to develop a real-time Indian Sign Language recognition system using a hybrid 2D Convolutional Neural Network + LSTM architecture trained on a custom video dataset.',
-        technologies: [
-            'Python',
-            'TensorFlow',
-            'Keras',
-            'OpenCV',
-            'MediaPipe',
-            'Seaborn',
-        ],
+        technologies: ['Python', 'TensorFlow', 'Keras', 'OpenCV', 'MediaPipe', 'Seaborn'],
     },
 ] as const satisfies ReadonlyArray<Experience>;
 
@@ -395,7 +449,5 @@ export const techCategories = [
 ] as const;
 
 export function getCurrentExperience() {
-    return experiences.find((experience) =>
-        experience.period.includes('Present')
-    );
+    return experiences.find((experience) => experience.period.includes('Present'));
 }

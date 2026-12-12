@@ -22,11 +22,9 @@ const usage = `drive.mjs <command>
 A selector may end in " :: <text>" to match only visible elements with a line of text equal to <text>.
 Set ZYTACT_VIEWPORT=390x844 on every command of a mobile run.`;
 
-const http = (path) =>
-    fetch(`http://127.0.0.1:${cdpPort}${path}`).then((r) => r.json());
+const http = (path) => fetch(`http://127.0.0.1:${cdpPort}${path}`).then((r) => r.json());
 
-const relayUrl = (url) =>
-    url.replace(/127\.0\.0\.1:\d+|localhost:\d+/, `127.0.0.1:${cdpPort}`);
+const relayUrl = (url) => url.replace(/127\.0\.0\.1:\d+|localhost:\d+/, `127.0.0.1:${cdpPort}`);
 
 const connect = async (url) => {
     const socket = new WebSocket(relayUrl(url));
@@ -62,9 +60,7 @@ const evaluate = async (cdp, expression) => {
         returnByValue: true,
     });
     if (exceptionDetails)
-        throw new Error(
-            exceptionDetails.exception?.description ?? exceptionDetails.text
-        );
+        throw new Error(exceptionDetails.exception?.description ?? exceptionDetails.text);
     return result.value;
 };
 
@@ -121,9 +117,7 @@ const run = async () => {
         await browser.send('Browser.close').catch(() => {});
         return;
     }
-    const page = (await http('/json/list')).find(
-        (target) => target.type === 'page'
-    );
+    const page = (await http('/json/list')).find((target) => target.type === 'page');
     if (!page) throw new Error('No page target. Run doctor.sh.');
     const cdp = await connect(page.webSocketDebuggerUrl);
     if (viewport) {
@@ -143,11 +137,8 @@ const run = async () => {
                 });
                 await sleep(250);
                 const deadline = Date.now() + 20000;
-                while (
-                    (await evaluate(cdp, 'document.readyState')) !== 'complete'
-                ) {
-                    if (Date.now() > deadline)
-                        throw new Error('Page did not finish loading');
+                while ((await evaluate(cdp, 'document.readyState')) !== 'complete') {
+                    if (Date.now() > deadline) throw new Error('Page did not finish loading');
                     await sleep(150);
                 }
                 console.log(await evaluate(cdp, 'location.href'));
@@ -174,9 +165,7 @@ const run = async () => {
                 console.log(await evaluate(cdp, `${matches(args[0])}.length`));
                 return;
             case 'eval':
-                console.log(
-                    JSON.stringify(await evaluate(cdp, args.join(' ')), null, 2)
-                );
+                console.log(JSON.stringify(await evaluate(cdp, args.join(' ')), null, 2));
                 return;
             case 'shot': {
                 const { data } = await cdp.send('Page.captureScreenshot', {
