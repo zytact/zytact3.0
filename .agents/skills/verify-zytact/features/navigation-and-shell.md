@@ -18,10 +18,13 @@ The shared layout shell wraps every page with a sticky header, active route pill
 ```bash
 D=".agents/skills/verify-zytact/scripts/drive.mjs"
 node $D open /
+node $D wait 'nav a.is-active :: Home'
 node $D eval 'document.querySelector("nav a.is-active")?.textContent'
 node $D click 'nav a :: Proof of Work'
+node $D wait 'nav a.is-active :: Proof of Work' 15000
 node $D eval 'document.querySelector("nav a.is-active")?.textContent'
 node $D click 'a.direction-b-logo'
+node $D wait 'nav a.is-active :: Home' 15000
 node $D eval 'location.pathname'
 ZYTACT_VIEWPORT=390x844 node $D open /proof-of-work
 ZYTACT_VIEWPORT=390x844 node $D eval 'document.documentElement.scrollWidth <= window.innerWidth'

@@ -13,7 +13,7 @@ zytact3.0 is a Next.js 16 App Router portfolio site. The surfaces are the browse
 .agents/skills/verify-zytact/scripts/launch.sh
 ```
 
-It starts `next dev` on `127.0.0.1:3199` and a headless Edge instance with its own profile, then relays CDP to `127.0.0.1:9349`. Ready when it prints `ready app=http://localhost:3199/ cdp=127.0.0.1:9349`. Override the ports with `ZYTACT_APP_PORT` and `ZYTACT_CDP_PORT`, and pass the same values to every later command. With different ports, two instances run side by side. It refuses to start while `.verify/dev.pid` exists, so run cleanup first.
+It starts `next dev` on `127.0.0.1:3199` and a headless Edge instance with its own profile, then relays CDP to `127.0.0.1:9349`. Ready when it prints `ready app=http://localhost:3199/ cdp=127.0.0.1:9349`. Override the ports with `ZYTACT_APP_PORT` and `ZYTACT_CDP_PORT` if either default port is busy, and pass the same values to every later command. Only one verification instance runs at a time because `.verify/` state, the Windows browser profile, and cleanup ownership are shared; run `cleanup.sh` before starting another run.
 
 ## Doctor
 

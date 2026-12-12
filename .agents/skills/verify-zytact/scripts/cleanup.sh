@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -uo pipefail
 source "$(dirname "$0")/env.sh"
-node "$SKILL_DIR/scripts/drive.mjs" close >/dev/null 2>&1 || true
+timeout 5 node "$SKILL_DIR/scripts/drive.mjs" close >/dev/null 2>&1 || true
 for name in relay dev; do
   pidfile="$STATE/$name.pid"
   [ -f "$pidfile" ] && kill -- -"$(cat "$pidfile")" 2>/dev/null

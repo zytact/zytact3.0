@@ -23,6 +23,7 @@ createServer((socket) => {
         { cwd: '/mnt/c', stdio: ['pipe', 'pipe', 'ignore'] }
     );
     socket.pipe(powershell.stdin);
+    powershell.stdin.on('error', () => socket.destroy());
     powershell.stdout.pipe(socket);
     socket.on('error', () => powershell.kill());
     socket.on('close', () => powershell.kill());

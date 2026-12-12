@@ -140,9 +140,10 @@ const run = async () => {
     try {
         switch (command) {
             case 'open': {
-                await cdp.send('Page.navigate', {
+                const nav = await cdp.send('Page.navigate', {
                     url: `http://localhost:${appPort}${args[0] ?? '/'}`,
                 });
+                if (nav?.errorText) throw new Error(`Navigation failed: ${nav.errorText}`);
                 await sleep(250);
                 const deadline = Date.now() + 20000;
                 while ((await evaluate(cdp, 'document.readyState')) !== 'complete') {
