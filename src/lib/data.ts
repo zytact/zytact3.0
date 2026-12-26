@@ -207,7 +207,7 @@ export const projects = [
         title: 'Tether',
         description:
             'Native Rust and Slint tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.',
-        fullDescription: `• Rewritten from the earlier Electron version into a single native Rust and Slint process, cutting tray memory from 153 MB to 18 MB and Linux packages from roughly 90 MB to 10 MB.
+        fullDescription: `• Rewritten from the earlier Electron version into a single native Rust and Slint process, cutting tray memory from 153 MB to 18 MB and the Linux deb package from 99.5 MB to 10.1 MB.
 • Monitors charging and discharging thresholds to send desktop notifications with optional custom sound in MP3, WAV, Ogg Vorbis, FLAC, M4A, or AAC format, configurable alert counts, check intervals, and Linux urgency levels.
 • Keeps every setting in a single-instance settings window where changes apply immediately to the running monitor, with open-at-login tray startup.
 • Displays battery health percentage and plots a daily battery health chart over time, with a color-coded tray icon that turns green from 80%, amber from 60%, and red below.
@@ -390,11 +390,11 @@ export const experiences = [
     },
     {
         title: 'Web Development CoLead',
-        company: 'Google Developer Group on Campus - Guahati University',
+        company: 'Google Developer Group on Campus - Gauhati University',
         location: 'Guwahati',
         period: 'September 2025 - May 2026',
         description:
-            'Leading the web development team to create and maintain web applications for various campus events and initiatives.',
+            'Led the web development team to create and maintain web applications for various campus events and initiatives.',
     },
     {
         title: 'Full Stack Developer Intern',
