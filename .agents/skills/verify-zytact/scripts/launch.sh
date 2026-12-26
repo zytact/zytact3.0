@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -Eeuo pipefail
 source "$(dirname "$0")/env.sh"
 
 MODE="$(verify_mode)"

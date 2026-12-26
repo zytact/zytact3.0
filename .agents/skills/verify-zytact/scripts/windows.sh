@@ -45,53 +45,63 @@ win_start_browser() {
   ' </dev/null >/dev/null
 }
 
-win_pid_matches_start() {
+win_check_pid_identity() {
   local pid="${1:-}" expected_ticks="${2:-}"
-  [[ "$pid" =~ ^[0-9]+$ ]] && [[ "$expected_ticks" =~ ^[0-9]+$ ]] || return 1
+  [[ "$pid" =~ ^[0-9]+$ ]] && [[ "$expected_ticks" =~ ^[0-9]+$ ]] || { echo "INVALID"; return 1; }
   ZYTACT_WIN_CHECK_PID="$pid" ZYTACT_WIN_CHECK_TICKS="$expected_ticks" \
   powershell.exe -NoProfile -NonInteractive -Command '
+    $ErrorActionPreference = "Stop"
     $p = Get-Process -Id ([int]$env:ZYTACT_WIN_CHECK_PID) -ErrorAction SilentlyContinue
-    if (-not $p) { exit 2 }
-    if ([string]$p.StartTime.ToUniversalTime().Ticks -eq $env:ZYTACT_WIN_CHECK_TICKS) { exit 0 }
-    exit 1
-  ' </dev/null >/dev/null 2>&1
+    if (-not $p) { Write-Output "GONE"; exit 0 }
+    if ([string]$p.StartTime.ToUniversalTime().Ticks -eq $env:ZYTACT_WIN_CHECK_TICKS) {
+      Write-Output "MATCH"
+    } else {
+      Write-Output "MISMATCH"
+    }
+  ' </dev/null 2>/dev/null | tr -d '\r\n'
 }
 
 win_kill_verified_tree() {
-  local pid="${1:-}" expected_ticks="${2:-}" status=0
-  [[ "$pid" =~ ^[0-9]+$ ]] || return 0
-  if [[ "$expected_ticks" =~ ^[0-9]+$ ]]; then
-    win_pid_matches_start "$pid" "$expected_ticks" || status=$?
-    if [ "$status" -eq 2 ] || [ "$status" -eq 1 ]; then
-      return 0
-    fi
-  else
-    win_pid_alive "$pid" || return 0
-  fi
+  local pid="${1:-}" expected_ticks="${2:-}" state
+  [[ "$pid" =~ ^[0-9]+$ ]] && [[ "$expected_ticks" =~ ^[0-9]+$ ]] || return 1
+  state="$(win_check_pid_identity "$pid" "$expected_ticks")" || return 1
+  case "$state" in
+    GONE|MISMATCH) return 0 ;;
+    MATCH) ;;
+    *) return 1 ;;
+  esac
   MSYS_NO_PATHCONV=1 taskkill /PID "$pid" /T /F >/dev/null 2>&1 || true
-  if [[ "$expected_ticks" =~ ^[0-9]+$ ]]; then
-    status=0
-    win_pid_matches_start "$pid" "$expected_ticks" || status=$?
-    [ "$status" -ne 0 ]
-  else
-    ! win_pid_alive "$pid"
-  fi
+  state="$(win_check_pid_identity "$pid" "$expected_ticks")" || return 1
+  [ "$state" = "GONE" ] || [ "$state" = "MISMATCH" ]
 }
 
 win_kill_browser() {
-  local profile_match="\\verify-zytact\\profile"
+  local profile_dir_win=""
   if [ -n "${LOCALAPPDATA:-}" ]; then
-    profile_match="$(win_profile_dir)"
+    profile_dir_win="$(win_profile_dir)"
   fi
-  ZYTACT_WIN_PROFILE_MATCH="$profile_match" \
+  ZYTACT_WIN_PROFILE="$profile_dir_win" \
   powershell.exe -NoProfile -NonInteractive -Command '
-    $profile = $env:ZYTACT_WIN_PROFILE_MATCH
-    Get-CimInstance Win32_Process -Filter "Name=''msedge.exe''" |
-      Where-Object {
-        $_.CommandLine -and
-        $_.CommandLine.IndexOf("--user-data-dir=", [System.StringComparison]::OrdinalIgnoreCase) -ge 0 -and
-        $_.CommandLine.IndexOf($profile, [System.StringComparison]::OrdinalIgnoreCase) -ge 0
-      } |
-      ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
-  ' </dev/null >/dev/null 2>&1 || true
+    $ErrorActionPreference = "Stop"
+    $q = [char]39
+    $filter = "Name=" + $q + "msedge.exe" + $q
+    $profile = $env:ZYTACT_WIN_PROFILE
+    if ($profile) {
+      $escaped = [regex]::Escape($profile)
+      $pattern = "(?:^|\s)--user-data-dir=(?:`"" + $escaped + "`"|" + $escaped + ")(?=\s|$)"
+    } else {
+      $pattern = "(?:^|\s)--user-data-dir=(?:`"[^`"]*\\verify-zytact\\profile`"|\S*\\verify-zytact\\profile)(?=\s|$)"
+    }
+    $findMatching = {
+      Get-CimInstance Win32_Process -Filter $filter | Where-Object {
+        $_.CommandLine -and ([regex]::IsMatch($_.CommandLine, $pattern, [System.Text.RegularExpressions.RegexOptions]::IgnoreCase))
+      }
+    }
+    & $findMatching | ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    for ($i = 0; $i -lt 15; $i++) {
+      if (-not (& $findMatching)) { exit 0 }
+      Start-Sleep -Milliseconds 200
+    }
+    exit 1
+  ' </dev/null >/dev/null 2>&1
 }
