@@ -58,7 +58,7 @@ Save screenshots and command output under `.verify/evidence/<run-name>/`. Git ig
 .agents/skills/verify-zytact/scripts/cleanup.sh
 ```
 
-It closes the browser over CDP, kills the relay and dev server process groups it started from their pid files, then kills any leftover `msedge.exe` whose command line contains `verify-zytact`. It removes the pid and log files and keeps `.verify/evidence/` and the browser profile.
+It closes the browser over CDP, kills the dev server (and on WSL, the relay process group) from its pid file, then stops any leftover `msedge.exe` whose command line contains `verify-zytact`. It removes the pid and log files (`dev.pid`, `relay.pid`/`browser.pid`, `dev.log`, `dev.err.log`, `relay.log`) and keeps `.verify/evidence/` and the browser profile.
 
 ## Machines
 

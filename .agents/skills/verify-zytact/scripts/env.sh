@@ -5,6 +5,16 @@ is_windows() {
   esac
 }
 
+verify_mode() {
+  if is_windows; then
+    echo "windows"
+  elif [ -n "${WSL_DISTRO_NAME:-}" ]; then
+    echo "wsl"
+  else
+    echo "unsupported"
+  fi
+}
+
 SKILL_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 if is_windows; then
   SKILL_DIR="$(cygpath -m "$SKILL_DIR")"

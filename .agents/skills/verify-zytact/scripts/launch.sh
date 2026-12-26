@@ -2,17 +2,18 @@
 set -euo pipefail
 source "$(dirname "$0")/env.sh"
 
-MODE=""
-if [ -n "${WSL_DISTRO_NAME:-}" ]; then
-  MODE="wsl"
-  source "$SKILL_DIR/scripts/wsl.sh"
-elif is_windows; then
-  MODE="windows"
-  source "$SKILL_DIR/scripts/windows.sh"
-else
-  echo "launch.sh is only proven on WSL and Windows (Git Bash). Run /maintain-verification-skill on this machine to add its route." >&2
-  exit 1
-fi
+MODE="$(verify_mode)"
+case "$MODE" in
+  wsl) source "$SKILL_DIR/scripts/wsl.sh" ;;
+  windows) source "$SKILL_DIR/scripts/windows.sh" ;;
+  *)
+    echo "launch.sh is only proven on WSL and Windows (Git Bash). Run /maintain-verification-skill on this machine to add its route." >&2
+    exit 1
+    ;;
+esac
+
+[[ "$APP_PORT" =~ ^[0-9]+$ ]] || { echo "ZYTACT_APP_PORT must be numeric: $APP_PORT" >&2; exit 1; }
+[[ "$CDP_PORT" =~ ^[0-9]+$ ]] || { echo "ZYTACT_CDP_PORT must be numeric: $CDP_PORT" >&2; exit 1; }
 
 mkdir -p "$EVIDENCE"
 [ ! -f "$STATE/dev.pid" ] || { echo "An instance is already running. Run cleanup.sh first." >&2; exit 1; }
