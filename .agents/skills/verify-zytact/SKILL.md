@@ -13,7 +13,7 @@ zytact3.0 is a Next.js 16 App Router portfolio site. The surfaces are the browse
 .agents/skills/verify-zytact/scripts/launch.sh
 ```
 
-It starts `next dev` on `127.0.0.1:3199` and a headless Edge instance with its own profile, then relays CDP to `127.0.0.1:9349`. Ready when it prints `ready app=http://localhost:3199/ cdp=127.0.0.1:9349`. Override the ports with `ZYTACT_APP_PORT` and `ZYTACT_CDP_PORT` if either default port is busy, and pass the same values to every later command. Only one verification instance runs at a time because `.verify/` state, the Windows browser profile, and cleanup ownership are shared; run `cleanup.sh` before starting another run.
+It starts `next dev` on `127.0.0.1:3199` and a headless Edge instance with its own profile (directly on `127.0.0.1:9349` on Windows, or relayed over `cdp-relay.mjs` to `127.0.0.1:9349` on WSL). Ready when it prints `ready app=http://localhost:3199/ cdp=127.0.0.1:9349`. Override the ports with `ZYTACT_APP_PORT` and `ZYTACT_CDP_PORT` if either default port is busy, and pass the same values to every later command. Only one verification instance runs at a time because `.verify/` state, the Windows browser profile, and cleanup ownership are shared; run `cleanup.sh` before starting another run.
 
 ## Doctor
 
@@ -21,7 +21,7 @@ It starts `next dev` on `127.0.0.1:3199` and a headless Edge instance with its o
 .agents/skills/verify-zytact/scripts/doctor.sh
 ```
 
-Read-only. Every line must say `ok`: the dev server pid is alive, the port serves the portfolio page, the relay pid is alive, the browser answers over CDP, and it has a page target. Run it first whenever a drive command fails.
+Read-only. Every line must say `ok`: the dev server pid is alive, the port serves the portfolio page, the relay pid (WSL) or browser pid (Windows) is alive, the browser answers over CDP, and it has a page target. Run it first whenever a drive command fails.
 
 ## Drive
 
@@ -58,11 +58,11 @@ Save screenshots and command output under `.verify/evidence/<run-name>/`. Git ig
 .agents/skills/verify-zytact/scripts/cleanup.sh
 ```
 
-It closes the browser over CDP, kills the relay and dev server process groups it started from their pid files, then kills any leftover `msedge.exe` whose command line contains `verify-zytact`. It removes the pid and log files and keeps `.verify/evidence/` and the browser profile.
+It verifies that the session was launched by the same route (`mode`), closes the browser over CDP, stops the dev server (verifying process creation time on Windows before terminating its tree, or signaling the relay and dev process groups on WSL), and stops any leftover `msedge.exe` using the `verify-zytact` profile. It removes the pid and log files (`mode`, `dev.pid`, `dev.start`, `relay.pid`/`browser.pid`, `dev.log`, `dev.err.log`, `relay.log`) only after confirming termination and keeps `.verify/evidence/` and the browser profile.
 
 ## Machines
 
-Proven on WSL (Ubuntu). On WSL the scripts drive Windows headless Edge with the same commands, using a profile under `%LOCALAPPDATA%\verify-zytact\profile`. Read [wsl.md](wsl.md) when a WSL launch or cleanup fails. On plain Linux `launch.sh` exits with a message because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
+Proven on WSL (Ubuntu) and native Windows (Git Bash). On WSL the scripts drive Windows headless Edge through `cdp-relay.mjs` using a profile under `%LOCALAPPDATA%\verify-zytact\profile`; read [wsl.md](wsl.md) when a WSL launch or cleanup fails. On native Windows, run the `.sh` scripts with Git Bash (`scripts/windows.sh` launches `next dev` and headless Edge directly on `127.0.0.1` without the relay) and export `MSYS_NO_PATHCONV=1` when passing leading-slash paths like `/` or `/proof-of-work` to `node drive.mjs open` from Git Bash. On plain Linux `launch.sh` exits with a message because that route is not proven yet. Run `/maintain-verification-skill` there to add it.
 
 ## Features
 
