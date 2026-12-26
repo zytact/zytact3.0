@@ -3,6 +3,11 @@ set -uo pipefail
 source "$(dirname "$0")/env.sh"
 
 MODE="$(verify_mode)"
+if [ -f "$STATE/mode" ] && [ "$(cat "$STATE/mode")" != "$MODE" ]; then
+  echo "FAIL session mode mismatch (launched under '$(cat "$STATE/mode")', current shell is '$MODE')"
+  exit 1
+fi
+
 if [ "$MODE" = "windows" ]; then
   source "$SKILL_DIR/scripts/windows.sh"
   pid_check() { [ -f "$1" ] && win_pid_alive "$(cat "$1")"; }

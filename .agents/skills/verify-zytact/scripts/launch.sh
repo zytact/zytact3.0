@@ -39,7 +39,15 @@ wait_for_url() {
   return 1
 }
 
+cleanup_on_launch_error() {
+  local code=$?
+  trap - ERR
+  "$SKILL_DIR/scripts/cleanup.sh" >/dev/null 2>&1 || true
+  exit "$code"
+}
+
 cd "$ROOT"
+echo "$MODE" >"$STATE/mode"
 if [ "$MODE" = "wsl" ]; then
   setsid pnpm exec next dev --hostname 127.0.0.1 --port "$APP_PORT" >"$STATE/dev.log" 2>&1 &
   DEV_PID=$!
@@ -52,6 +60,7 @@ if [ "$MODE" = "wsl" ]; then
   echo "$RELAY_PID" >"$STATE/relay.pid"
   wait_for_url "http://127.0.0.1:$CDP_PORT/json/version" 30 "$RELAY_PID" "CDP relay did not answer. See $STATE/relay.log"
 else
+  trap cleanup_on_launch_error ERR
   win_start_dev
   DEV_PID="$(cat "$STATE/dev.pid")"
   wait_for_url "http://127.0.0.1:$APP_PORT/" 120 "$DEV_PID" "Dev server did not answer. See $STATE/dev.log and $STATE/dev.err.log"
@@ -59,6 +68,7 @@ else
   win_start_browser
   BROWSER_PID="$(cat "$STATE/browser.pid")"
   wait_for_url "http://127.0.0.1:$CDP_PORT/json/version" 60 "$BROWSER_PID" "Headless Edge did not answer over CDP on port $CDP_PORT"
+  trap - ERR
 fi
 
 echo "ready app=$APP_URL cdp=127.0.0.1:$CDP_PORT"
