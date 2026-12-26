@@ -4,7 +4,7 @@ Full-Stack Developer & Builder
 
 > **Learn • Build • Ship • Repeat**
 
-I turn blank slates into functional reality. Started coding at age 13, back when React was still finding its footing. Now I build end-to-end products that make a difference.
+I take ideas from zero and build them into something real across frontend, backend, AI integrations, and tooling. Started coding at age 13 in 2016, based in Guwahati, India, and completing a B.Tech. in Information Technology at Gauhati University in June 2027.
 
 Building in public. Sharing knowledge with the community.
 
@@ -12,13 +12,24 @@ Building in public. Sharing knowledge with the community.
 
 ## Contact & Links
 
+- **Location:** Guwahati, India
 - **Website:** [zytact.com](https://zytact.com)
+- **Proof of Work:** [zytact.com/proof-of-work](https://zytact.com/proof-of-work)
+- **About:** [zytact.com/about](https://zytact.com/about)
 - **Email:** [that.zytact@gmail.com](mailto:that.zytact@gmail.com)
 - **GitHub:** [github.com/zytact](https://github.com/zytact)
 - **Twitter/X:** [@zytact](https://x.com/zytact)
 - **LinkedIn:** [linkedin.com/in/zytact](https://linkedin.com/in/zytact)
-- **Discord:** zytact#629236782705147904
+- **Discord:** [zytact](https://discordapp.com/users/629236782705147904)
 - **Resume:** [zytact.com/resume.pdf](https://zytact.com/resume.pdf)
+
+---
+
+## Education
+
+### Bachelor of Technology in Information Technology
+**Gauhati University**  
+*August 2023 - June 2027, expected*
 
 ---
 
@@ -26,9 +37,10 @@ Building in public. Sharing knowledge with the community.
 
 ### Frontend
 - React, Next.js, TypeScript
+- TanStack Start, TanStack Router, TanStack Query
 - Tailwind CSS, Shadcn UI
 - Clerk Auth, Better Auth
-- TanStack Query, Zustand, Zod
+- Zustand, ArkType, Zod
 - Flutter
 
 ### Backend
@@ -42,15 +54,15 @@ Building in public. Sharing knowledge with the community.
 - PostgreSQL, MongoDB, Redis
 
 ### AI & ML
-- TensorFlow, Keras
-- OpenCV, MediaPipe
+- PyTorch, TensorFlow, Keras
+- OpenCV, MediaPipe, scikit-learn
 - Gemini API, OpenAI API, Groq
 - Whisper
 - AI integrations and forecasting
 
 ### Systems & Tools
-- Rust, WebAssembly
-- GitHub Actions, Git
+- Rust, Slint, WebAssembly, Go
+- Vite+, GitHub Actions, Git
 - Vitest, Jest
 - VS Code, Neo(Vim), Linux
 
@@ -250,16 +262,16 @@ Browser-based image crop, resize, and compression tool powered by Rust and WebAs
 ---
 
 ### Tether (2026)
-Cross-platform Electron tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.
+Native Rust and Slint tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.
 
 **Key Details:**
-- Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags
-- Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels
-- Displays battery health percentage and plots a battery health graph over time so battery wear is visible in the window
-- Renders a color-coded tray icon that turns green from 80%, amber from 60%, and red below, with quick access to the latest battery reading, settings, and open-at-login
-- Checks GitHub Releases for updates and installs Ed25519-signed bundles in place for deb, rpm, macOS tarball, or Windows NSIS installs, with release notes and automatic relaunch
+- Rewritten from the earlier Electron version into a single native Rust and Slint process, cutting tray memory from 153 MB to 18 MB and Linux packages from roughly 90 MB to 10 MB
+- Monitors charging and discharging thresholds to send desktop notifications with optional custom sound in MP3, WAV, Ogg Vorbis, FLAC, M4A, or AAC format, configurable alert counts, check intervals, and Linux urgency levels
+- Keeps every setting in a single-instance settings window where changes apply immediately to the running monitor, with open-at-login tray startup
+- Displays battery health percentage and plots a daily battery health chart over time, with a color-coded tray icon that turns green from 80%, amber from 60%, and red below
+- Checks GitHub Releases for updates and installs Ed25519-signed bundles in place for deb, rpm, macOS tarball, or Windows NSIS installs, with release notes, required notices, and automatic relaunch
 
-**Tech Stack:** TypeScript, Electron, React, Vite+  
+**Tech Stack:** Rust, Slint  
 **Links:** [GitHub](https://github.com/zytact/tether)
 
 ---
@@ -342,13 +354,13 @@ A lightweight, privacy-first browser extension built with React and TypeScript t
 
 ## Tech Stack (This Website)
 
-- **Framework:** Next.js 16 with App Router
-- **Language:** TypeScript (strict mode)
-- **Styling:** Tailwind CSS v4
-- **UI:** shadcn/ui (Radix UI primitives)
-- **Animation:** Motion (Framer Motion successor)
-- **Fonts:** Geist Sans & Geist Mono
-- **Theme:** Dark/Light mode support
+- **Framework:** Next.js 16 with App Router and React 19 with React Compiler
+- **Language:** TypeScript in strict mode
+- **Styling:** Tailwind CSS v4 with custom Direction B CSS tokens
+- **UI & Motion:** Custom React components and CSS transitions
+- **Fonts:** Instrument Serif, DM Sans, Caveat, and Geist Mono
+- **Theme:** Automatic light and dark theme via `prefers-color-scheme` and `[data-theme]` tokens
+- **Tooling:** Vite+ with Oxlint and Oxfmt, pnpm
 
 ---
 

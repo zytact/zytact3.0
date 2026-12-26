@@ -206,13 +206,13 @@ export const projects = [
         id: 'tether',
         title: 'Tether',
         description:
-            'Cross-platform Electron tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.',
-        fullDescription: `• Replaces the old RustCharge CLI with a desktop tray app where every setting lives in a settings window and applies immediately instead of through CLI flags.
-• Monitors charging and discharging thresholds to send desktop notifications with optional custom sound, configurable alert counts, poll intervals, and Linux urgency levels.
-• Displays battery health percentage and plots a battery health graph over time so battery wear is visible in the window.
-• Renders a color-coded tray icon that turns green from 80%, amber from 60%, and red below, with quick access to the latest battery reading, settings, and open-at-login.
-• Checks GitHub Releases for updates and installs Ed25519-signed bundles in place for deb, rpm, macOS tarball, or Windows NSIS installs, with release notes and automatic relaunch.`,
-        tags: ['TypeScript', 'Electron', 'React', 'Vite+'],
+            'Native Rust and Slint tray app for Linux, macOS, and Windows that sends battery threshold alerts with optional sound and tracks battery health over time.',
+        fullDescription: `• Rewritten from the earlier Electron version into a single native Rust and Slint process, cutting tray memory from 153 MB to 18 MB and Linux packages from roughly 90 MB to 10 MB.
+• Monitors charging and discharging thresholds to send desktop notifications with optional custom sound in MP3, WAV, Ogg Vorbis, FLAC, M4A, or AAC format, configurable alert counts, check intervals, and Linux urgency levels.
+• Keeps every setting in a single-instance settings window where changes apply immediately to the running monitor, with open-at-login tray startup.
+• Displays battery health percentage and plots a daily battery health chart over time, with a color-coded tray icon that turns green from 80%, amber from 60%, and red below.
+• Checks GitHub Releases for updates and installs Ed25519-signed bundles in place for deb, rpm, macOS tarball, or Windows NSIS installs, with release notes, required notices, and automatic relaunch.`,
+        tags: ['Rust', 'Slint'],
         year: 2026,
         github: 'https://github.com/zytact/tether',
         featured: false,
