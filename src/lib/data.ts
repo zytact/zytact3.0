@@ -17,7 +17,7 @@ export const siteConfig = {
     get yearsOfExperience() {
         return new Date().getFullYear() - this.startYear;
     },
-    copyYear: 2026,
+    copyYear: 2027,
     url: 'https://zytact.com',
     avatar: 'https://avatars.githubusercontent.com/u/50040499?v=4',
     get githubHandle() {
@@ -117,11 +117,11 @@ export const projects = [
         id: 'gramgrab',
         title: 'GramGrab',
         description:
-            'Chromium and Firefox MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with Watches in beta, second-login support, and rotate or crop before download.',
+            'Chromium and Firefox MV3 extension and CLI for downloading Instagram media and WhatsApp Web Statuses, with the Rings UI, a Watches inbox, second-login support, and in-place rotate, crop, and frame editing.',
         fullDescription: `• Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service.
-• Ships Watches in beta to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm, collecting updates in an Inbox, notifying you, or downloading automatically.
+• Ships Watches in beta to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm. Watched accounts display Story expiry rings that turn urgent under 6 hours, and updates triage in a split-view Watches inbox with a large live preview, filter-preserving multi-select, and undoable actions.
 • Supports a second Instagram login on Chromium linked from an Incognito window so you can pick which login fetches media or owns a Watch.
-• Adds rotation by 90, 180, or 270 degrees and crop before download for both images and videos, alongside batch selection, thumbnails, video frame export, silent-video export, download history, and a dedicated workspace tab.
+• Uses the Rings UI across a 400x600 popup and dedicated workspace tab, with a full-size in-place editor for 90, 180, or 270 degree rotation and crop on images and videos, a video frame scrubber, silent-video export, edit markers on the results grid, and undoable download history.
 • Built as a pnpm monorepo on Vite+ with a React and TypeScript popup, strict Effect schemas for Instagram response decoding, and a minimized runner document for media encoding.
 • Shares a versioned protocol with the gramgrab CLI and native host, and ships signed self-updating .crx and .xpi GitHub Releases.
 • WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close.`,
@@ -166,7 +166,7 @@ export const projects = [
             'Static web app comparing what one turn and one FrontierCode 2.0 task of each AI model costs on subscription tiers versus API pricing, updated daily from a scheduled snapshot.',
         fullDescription: `• Compares per-turn and FrontierCode 2.0 per-task costs across AI subscriptions against direct API pricing so you can see which plans subsidize which models and by how much.
 • Filters by subscription plan, model, reasoning effort, and optional limit-reset stretching, keeping every active filter in the URL so any view is shareable.
-• Runs as a zero-backend static site built with React 19, TypeScript, Tailwind CSS v4, and Vite+. A daily scheduled job refreshes snapshots from Priors and antigravityreset.net, validates them with ArkType, and redeploys.`,
+• Runs as a zero-backend static site built with React 19, TypeScript, Tailwind CSS v4, and Vite+. A daily scheduled job refreshes snapshots from the Priors API, validates them with ArkType, and redeploys.`,
         tags: ['React', 'TypeScript', 'Tailwind', 'ArkType', 'Vite+'],
         year: 2026,
         link: 'https://pertier.zytact.com',
