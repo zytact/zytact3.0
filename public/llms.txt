@@ -179,9 +179,9 @@ Chromium and Firefox MV3 extension and CLI for downloading Instagram media and W
 
 **Key Details:**
 - Downloads Instagram posts, carousels, reels, stories, highlights, Instants, and profile pictures through your logged-in browser session, plus the WhatsApp Web Status currently on screen, with no backend or third-party service
-- Ships Watches in beta to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm. Watched accounts display Story expiry rings that turn urgent under 6 hours, and updates triage in a split-view Watches inbox with a large live preview, filter-preserving multi-select, and undoable actions
+- Ships Watches in beta to follow accounts for new Posts, Stories, Instants, or profile pictures on a background alarm. Watched accounts display Story expiry rings that turn urgent under 6 hours, and updates triage in a split-view Watches inbox with a large preview, filter-preserving multi-select, and undoable actions
 - Supports a second Instagram login on Chromium linked from an Incognito window so you can pick which login fetches media or owns a Watch
-- Uses the Rings UI across a 400x600 popup and dedicated workspace tab, with a full-size in-place editor for 90, 180, or 270 degree rotation and crop on images and videos, a video frame scrubber, silent-video export, edit markers on the results grid, and undoable download history
+- Uses the Rings UI across a 400x600 popup and dedicated workspace tab, with a full-size in-place editor for 90, 180, or 270 degree rotation and crop on images and videos, a video frame scrubber, silent-video export, edit markers on the results grid, and download history with undoable removals
 - Built as a pnpm monorepo on Vite+ with a React and TypeScript popup, strict Effect schemas for Instagram response decoding, and a minimized runner document for media encoding
 - Shares a versioned protocol with the gramgrab CLI and native host, and ships signed self-updating .crx and .xpi GitHub Releases
 - WhatsApp capture stays invocation-scoped via activeTab with no permanent content script and no WhatsApp host permission, releasing captured media on download, on failure, or on popup close
